@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MAGULE PRODUCTION | Official Website</title>
+<meta name="description" content="මගුල් අතරේ වෙනස්ම මගුලක් | MAGULE PRODUCTION Official Website">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:#090914;color:white;font-family:Arial,sans-serif;line-height:1.6}
+
+header{
+position:sticky;top:0;z-index:1000;
+background:rgba(9,9,20,.97);
+padding:12px 6%;
+display:flex;justify-content:space-between;
+align-items:center;gap:24px;
+border-bottom:1px solid #29223b
+}
+
+.brand img{height:58px;max-width:180px;object-fit:contain;display:block}
+nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold;transition:.3s}
+nav a:hover{color:#ec4899}
+
+.hero{
+min-height:590px;padding:85px 20px;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+text-align:center;
+background:radial-gradient(circle at top,#30104e 0%,#090914 68%)
+}
+
+.hero-logo{width:170px;height:170px;object-fit:contain;border-radius:18px;margin-bottom:24px;box-shadow:0 0 32px #ec489955}
+
+.hero h1{
+font-size:clamp(36px,7vw,72px);
+font-weight:900;
+background:linear-gradient(90deg,#a855f7,#ec4899,#38bdf8);
+background-clip:text;-webkit-background-clip:text;color:transparent
+}
+
+.tagline{font-size:25px;font-weight:bold;margin:22px 0 12px}
+.hero p,.section-description{color:#bbbbcc;line-height:1.9;max-width:720px}
+
+.btn{
+display:inline-block;margin:24px 8px 0;padding:14px 27px;
+border-radius:30px;
+background:linear-gradient(90deg,#a855f7,#ec4899);
+color:white;text-decoration:none;font-weight:bold;transition:.3s
+}
+
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #a855f755}
+.btn-outline{background:transparent;border:1px solid #ec4899}
+
+section{padding:78px 7%;text-align:center}
+
+.section-title{
+font-size:clamp(28px,4vw,38px);margin-bottom:12px;
+background:linear-gradient(90deg,#a855f7,#ec4899,#38bdf8);
+background-clip:text;-webkit-background-clip:text;color:transparent
+}
+
+/* VIDEOS */
+
+.video-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;max-width:1200px;margin:40px auto 0
+}
+
+.video-card{
+display:block;background:#151522;border:1px solid #29223b;
+border-radius:16px;overflow:hidden;text-decoration:none;transition:.3s
+}
+
+.video-card:hover{transform:translateY(-6px);border-color:#a855f7}
+.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.video-card p{padding:14px 12px;color:white;font-weight:bold;min-height:58px}
+
+/* ABOUT */
+
+.about{background:#10101e}
+
+.stats{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:22px;max-width:780px;margin:38px auto 0
+}
+
+.stat-box{background:#191929;border:1px solid #35234b;padding:30px 18px;border-radius:16px}
+.stat-box h3{font-size:34px;color:#ec4899;margin-bottom:6px}
+.stat-box p{color:#bbbbcc}
+
+/* PROMOTION SECTION */
+
+.services{background:radial-gradient(circle at top,#24103b,#090914 70%)}
+.service-intro{max-width:800px;margin:0 auto 35px;color:#bbbbcc}
+.package-category{margin:55px auto 25px;font-size:24px;color:#fff}
+
+.package-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;max-width:1150px;margin:30px auto
+}
+
+.package-card{
+background:linear-gradient(145deg,#191929,#10101c);
+border:1px solid #49305f;border-radius:18px;
+padding:30px 24px;text-align:left;transition:.3s
+}
+
+.package-card:hover{
+transform:translateY(-7px);border-color:#ec4899;
+box-shadow:0 12px 35px #a855f722
+}
+
+.package-card.featured{border:1px solid #ec4899;box-shadow:0 0 25px #ec489922}
+.package-card h3{font-size:22px;color:#e879f9;text-align:center}
+.package-subtitle{text-align:center;color:#aaa;font-size:13px;margin:8px 0 18px}
+.package-price{text-align:center;font-size:32px;font-weight:900;color:#fff;margin:12px 0 20px}
+.package-price span{display:block;font-size:12px;color:#aaa;font-weight:normal}
+.package-card ul{list-style:none;margin:18px 0}
+.package-card li{padding:7px 0;color:#ddd;font-size:14px;border-bottom:1px solid #ffffff0d}
+.package-card li::before{content:"✓ ";color:#e879f9;font-weight:bold}
+.package-card .btn{display:block;text-align:center;margin:22px 0 0}
+.package-note{color:#aaa;font-size:13px;text-align:center;max-width:800px;margin:10px auto}
+
+.promo-stats{
+display:flex;justify-content:center;gap:20px;
+flex-wrap:wrap;margin:30px auto
+}
+
+.promo-stat{background:#191929;border:1px solid #49305f;padding:18px 28px;border-radius:14px}
+.promo-stat strong{display:block;color:#ec4899;font-size:25px}
+.promo-stat span{font-size:13px;color:#bbb}
+
+/* ONLINE BOOKING */
+
+.booking-section{
+background:radial-gradient(circle at top,#30104e,#090914 70%)
+}
+
+.booking-form{
+max-width:650px;margin:35px auto 0;
+padding:30px;background:#151522;
+border:1px solid #49305f;border-radius:20px;
+text-align:left;box-shadow:0 10px 35px #0005
+}
+
+.booking-form label{
+display:block;margin:16px 0 7px;
+color:#eee;font-weight:bold;font-size:14px
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea{
+width:100%;padding:14px;
+border:1px solid #49305f;border-radius:10px;
+background:#090914;color:white;
+font-size:15px;outline:none;font-family:Arial,sans-serif
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus{
+border-color:#ec4899;box-shadow:0 0 10px #ec489933
+}
+
+.booking-form select option{background:#151522;color:white}
+.booking-form textarea{min-height:110px;resize:vertical}
+
+.booking-form button{
+width:100%;border:none;cursor:pointer;
+font-size:15px;font-family:Arial,sans-serif
+}
+
+.booking-note{
+text-align:center;color:#aaa;
+font-size:13px;margin-top:15px
+}
+
+.required-note{color:#ec4899;font-size:12px;margin-top:12px}
+
+/* CONTACT */
+
+.contact{background:radial-gradient(circle at bottom,#29103d,#090914 68%)}
+
+footer{
+padding:24px;text-align:center;background:#06060d;
+color:#999;border-top:1px solid #29223b;font-size:14px
+}
+
+/* WHATSAPP FLOATING BUTTON */
+
+.whatsapp-float{
+position:fixed;bottom:22px;right:22px;z-index:999;
+background:#25D366;color:white;text-decoration:none;
+padding:13px 19px;border-radius:35px;
+font-weight:bold;box-shadow:0 5px 20px #0007;
+transition:.3s
+}
+
+.whatsapp-float:hover{transform:scale(1.06)}
+
+@media(max-width:700px){
+header{flex-direction:column;gap:12px;padding:12px 10px}
+.brand img{height:52px}
+nav{gap:10px}
+nav a{font-size:11px}
+.hero{min-height:510px;padding:65px 18px}
+.hero-logo{width:140px;height:140px}
+section{padding:62px 18px}
+.video-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.package-card{padding:25px 18px}
+.booking-form{padding:22px 17px}
+.whatsapp-float{bottom:15px;right:12px;font-size:13px;padding:11px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<a class="brand" href="#home">
+<img src="logo.webp.jpg" alt="MAGULE PRODUCTION Logo">
+</a>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#videos">VIDEOS</a>
+<a href="#services">PROMOTION</a>
+<a href="#booking">BOOKING</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<img class="hero-logo" src="logo.webp.jpg" alt="MAGULE PRODUCTION Logo">
+
+<h1>MAGULE PRODUCTION</h1>
+
+<div class="tagline">මගුල් අතරේ වෙනස්ම මගුලක්</div>
+
+<p>
+Welcome to the official MAGULE PRODUCTION website.
+Watch our videos and discover our professional business promotion services.
+</p>
+
+<a class="btn" href="https://youtube.com/@maguleproduction" target="_blank">▶ SUBSCRIBE NOW</a>
+
+<a class="btn btn-outline" href="#services">OUR PROMOTION SERVICES</a>
+
+<a class="btn" href="#booking">ONLINE BOOKING</a>
+
+</section>
+
+<!-- VIDEOS -->
+
+<section id="videos">
+
+<h2 class="section-title">OUR FULL VIDEOS</h2>
+
+<p class="section-description">
+මගුල් අතරේ වෙනස්ම මගුලක් — Watch all videos from MAGULE PRODUCTION.
+</p>
+
+<div class="video-grid">
+
+<a class="video-card" href="https://youtu.be/4DMlxYul7S4" target="_blank"><img src="https://img.youtube.com/vi/4DMlxYul7S4/hqdefault.jpg" alt=""><p>උගෙ අප්පගෙ ට්‍රිප් එක 5</p></a>
+
+<a class="video-card" href="https://youtu.be/O_eHbrQROuw" target="_blank"><img src="https://img.youtube.com/vi/O_eHbrQROuw/hqdefault.jpg" alt=""><p>බොදවුණු සිහිනය</p></a>
+
+<a class="video-card" href="https://youtu.be/HBWUP05VgAs" target="_blank"><img src="https://img.youtube.com/vi/HBWUP05VgAs/hqdefault.jpg" alt=""><p>පිපෙණ කැකුලු මරණාධාර සමිතිය</p></a>
+
+<a class="video-card" href="https://youtu.be/fX6sXK9LNAI" target="_blank"><img src="https://img.youtube.com/vi/fX6sXK9LNAI/hqdefault.jpg" alt=""><p>මහ ගෙදර</p></a>
+
+<a class="video-card" href="https://youtu.be/aP4DYhLN9X4" target="_blank"><img src="https://img.youtube.com/vi/aP4DYhLN9X4/hqdefault.jpg" alt=""><p>උගෙ අප්පගෙ ට්‍රිප් එක 4</p></a>
+
+<a class="video-card" href="https://youtu.be/0zzOqfz0Wwg" target="_blank"><img src="https://img.youtube.com/vi/0zzOqfz0Wwg/hqdefault.jpg" alt=""><p>වෙසක් මහා දන්සල</p></a>
+
+<a class="video-card" href="https://youtu.be/cC-XSRI7mBg" target="_blank"><img src="https://img.youtube.com/vi/cC-XSRI7mBg/hqdefault.jpg" alt=""><p>පැණියා 2</p></a>
+
+<a class="video-card" href="https://youtu.be/3SOfSrJ89Wk" target="_blank"><img src="https://img.youtube.com/vi/3SOfSrJ89Wk/hqdefault.jpg" alt=""><p>මගුලේ මගුල</p></a>
+
+<a class="video-card" href="https://youtu.be/Zmy-wH6PIzQ" target="_blank"><img src="https://img.youtube.com/vi/Zmy-wH6PIzQ/hqdefault.jpg" alt=""><p>ජන්ම දිනය</p></a>
+
+<a class="video-card" href="https://youtu.be/4aTOHiKva_A" target="_blank"><img src="https://img.youtube.com/vi/4aTOHiKva_A/hqdefault.jpg" alt=""><p>උගෙ අප්පගෙ ට්‍රිප් එක 3</p></a>
+
+<a class="video-card" href="https://youtu.be/iGRtLoX3g6k" target="_blank"><img src="https://img.youtube.com/vi/iGRtLoX3g6k/hqdefault.jpg" alt=""><p>මගුලේ අවුරුදු</p></a>
+
+<a class="video-card" href="https://youtu.be/3AgxeQ5wgmQ" target="_blank"><img src="https://img.youtube.com/vi/3AgxeQ5wgmQ/hqdefault.jpg" alt=""><p>අපි නොදන්න A-Level</p></a>
+
+<a class="video-card" href="https://youtu.be/s38JnCDwFIk" target="_blank"><img src="https://img.youtube.com/vi/s38JnCDwFIk/hqdefault.jpg" alt=""><p>කපුකම</p></a>
+
+<a class="video-card" href="https://youtu.be/efQ4ONz1HYA" target="_blank"><img src="https://img.youtube.com/vi/efQ4ONz1HYA/hqdefault.jpg" alt=""><p>Clean සිරිලංකා</p></a>
+
+<a class="video-card" href="https://youtu.be/N6lQQwNdHq8" target="_blank"><img src="https://img.youtube.com/vi/N6lQQwNdHq8/hqdefault.jpg" alt=""><p>සීලෙ අපිට අපි සීලෙට</p></a>
+
+<a class="video-card" href="https://youtu.be/4CcBg__kQk8" target="_blank"><img src="https://img.youtube.com/vi/4CcBg__kQk8/hqdefault.jpg" alt=""><p>නත්තල් තෑග්ග</p></a>
+
+<a class="video-card" href="https://youtu.be/9PeX88t6rHc" target="_blank"><img src="https://img.youtube.com/vi/9PeX88t6rHc/hqdefault.jpg" alt=""><p>උගෙ අප්පගෙ ට්‍රිප් එක 2</p></a>
+
+<a class="video-card" href="https://youtu.be/jija_F1Nty4" target="_blank"><img src="https://img.youtube.com/vi/jija_F1Nty4/hqdefault.jpg" alt=""><p>ශ්‍රමදානය</p></a>
+
+<a class="video-card" href="https://youtu.be/WqhyvoSswjA" target="_blank"><img src="https://img.youtube.com/vi/WqhyvoSswjA/hqdefault.jpg" alt=""><p>උගෙ අප්පගෙ ට්‍රිප් එක 1</p></a>
+
+<a class="video-card" href="https://youtu.be/ykNoPAOKk-I" target="_blank"><img src="https://img.youtube.com/vi/ykNoPAOKk-I/hqdefault.jpg" alt=""><p>R.I.P නෙත්මිණී</p></a>
+
+<a class="video-card" href="https://youtu.be/psHiRTFF7hM" target="_blank"><img src="https://img.youtube.com/vi/psHiRTFF7hM/hqdefault.jpg" alt=""><p>T-යුෂන් ක්ලාස්</p></a>
+
+<a class="video-card" href="https://youtu.be/aWBuLIJV-1o" target="_blank"><img src="https://img.youtube.com/vi/aWBuLIJV-1o/hqdefault.jpg" alt=""><p>පැණියා</p></a>
+
+</div>
+
+<a class="btn" href="https://youtube.com/@maguleproduction" target="_blank">SUBSCRIBE FOR MORE VIDEOS ↗</a>
+
+</section>
+
+<!-- PROMOTION SERVICES -->
+
+<section class="services" id="services">
+
+<h2 class="section-title">BUSINESS PROMOTION SERVICES</h2>
+
+<p class="service-intro">
+Promote your business and brand with MAGULE PRODUCTION.
+Professional video production and YouTube promotional services to help your business reach a wider audience.
+</p>
+
+<div class="promo-stats">
+<div class="promo-stat"><strong>14K+</strong><span>YouTube Subscribers</span></div>
+<div class="promo-stat"><strong>50K–100K</strong><span>Average Video Views</span></div>
+</div>
+
+<h3 class="package-category">BUSINESS PROMOTIONAL VIDEO PACKAGES</h3>
+
+<div class="package-grid">
+
+<!-- STANDARD -->
+
+<div class="package-card featured">
+
+<h3>STANDARD PACKAGE</h3>
+<p class="package-subtitle">Complete Business / Brand Promotion</p>
+
+<div class="package-price">LKR 75,000<span>Package Price</span></div>
+
+<ul>
+<li>Professional Script Writing</li>
+<li>Video Production</li>
+<li>iPhone 16 Pro Max / Professional Camera</li>
+<li>Drone Shooting</li>
+<li>Professional Crew & Transport</li>
+<li>Professional Video Editing</li>
+<li>YouTube Channel Promotion</li>
+<li>Social Media Promotion</li>
+<li>YouTube Ads Management</li>
+<li>YouTube Advertising Budget</li>
+<li>YouTube Upload & SEO Optimization</li>
+</ul>
+
+<p class="package-note">
+Advance Payment: LKR 37,500<br>
+Balance Payment: LKR 37,500
+</p>
+
+<a class="btn" href="#booking">BOOK THIS PACKAGE</a>
+
+</div>
+
+<!-- PLATINUM -->
+
+<div class="package-card">
+
+<h3>PLATINUM PACKAGE</h3>
+<p class="package-subtitle">Business / Brand Promotion</p>
+
+<div class="package-price">LKR 55,000<span>Package Price</span></div>
+
+<ul>
+<li>Professional Script Preparation</li>
+<li>Professional Video Production</li>
+<li>Professional Camera / iPhone Production</li>
+<li>Professional Crew & Transport</li>
+<li>Professional Video Editing</li>
+<li>YouTube Channel Promotion</li>
+<li>YouTube Ads Management</li>
+<li>YouTube Advertising Budget</li>
+<li>YouTube Upload & SEO Optimization</li>
+</ul>
+
+<p class="package-note">
+Advance Payment: LKR 27,500<br>
+Balance Payment: LKR 27,500
+</p>
+
+<a class="btn" href="#booking">BOOK THIS PACKAGE</a>
+
+</div>
+
+</div>
+
+<p class="package-note">
+Both packages are designed to promote your business or brand through professional video production and YouTube exposure.
+</p>
+
+<h3 class="package-category">SHORT VIDEO PROMOTION PACKAGES</h3>
+
+<p class="service-intro">
+Promote your business with engaging 30-second and 60-second short videos.
+</p>
+
+<div class="package-grid">
+
+<!-- BRONZE -->
+
+<div class="package-card">
+
+<h3>BRONZE PACKAGE</h3>
+<p class="package-subtitle">Video Upload & Promotion</p>
+
+<div class="package-price">LKR 10,000<span>Package Price</span></div>
+
+<ul>
+<li>For Existing Completed Promotional Videos</li>
+<li>YouTube Upload to MAGULE PRODUCTION</li>
+<li>Professional Video Title</li>
+<li>Video Description</li>
+<li>SEO Optimization</li>
+<li>Video Publishing</li>
+<li>YouTube Channel Promotion</li>
+<li>Audience Exposure</li>
+</ul>
+
+<p class="package-note">
+Suitable for businesses that already have a completed promotional video.
+</p>
+
+<a class="btn" href="#booking">BOOK THIS PACKAGE</a>
+
+</div>
+
+<!-- SILVER -->
+
+<div class="package-card featured">
+
+<h3>SILVER PACKAGE</h3>
+<p class="package-subtitle">Video Editing & Promotion</p>
+
+<div class="package-price">LKR 15,000<span>Package Price</span></div>
+
+<ul>
+<li>For Existing Business Video Footage</li>
+<li>Professional Video Editing</li>
+<li>Cinematic Color Grading</li>
+<li>Background Music & Sound Effects</li>
+<li>Text & Logo Animation</li>
+<li>Video Enhancement</li>
+<li>YouTube Upload to MAGULE PRODUCTION</li>
+<li>Title & Description Writing</li>
+<li>SEO Optimization</li>
+<li>YouTube Channel Promotion</li>
+</ul>
+
+<p class="package-note">
+Suitable for businesses that need professional editing and promotion.
+</p>
+
+<a class="btn" href="#booking">BOOK THIS PACKAGE</a>
+
+</div>
+
+</div>
+
+<p class="package-note">Short video formats: 30 Seconds / 60 Seconds.</p>
+
+</section>
+
+<!-- ONLINE BOOKING -->
+
+<section class="booking-section" id="booking">
+
+<h2 class="section-title">ONLINE BOOKING</h2>
+
+<p class="section-description">
+Ready to promote your business?
+Fill out the form below and contact MAGULE PRODUCTION directly through WhatsApp.
+</p>
+
+<form class="booking-form" onsubmit="sendBooking(event)">
+
+<label for="customerName">Your Name *</label>
+<input
+type="text"
+id="customerName"
+placeholder="Enter your name"
+autocomplete="name"
+required
+>
+
+<label for="businessName">Business / Brand Name *</label>
+<input
+type="text"
+id="businessName"
+placeholder="Enter your business name"
+required
+>
+
+<label for="phoneNumber">Phone Number *</label>
+<input
+type="tel"
+id="phoneNumber"
+placeholder="Enter your phone number"
+autocomplete="tel"
+required
+>
+
+<label for="package">Select Promotion Package *</label>
+
+<select id="package" required>
+<option value="">-- Select a Package --</option>
+<option value="Standard Package - LKR 75,000">Standard - LKR 75,000</option>
+<option value="Platinum Package - LKR 55,000">Platinum - LKR 55,000</option>
+<option value="Bronze Package - LKR 10,000">Bronze - LKR 10,000</option>
+<option value="Silver Package - LKR 15,000">Silver - LKR 15,000</option>
+</select>
+
+<label for="message">Additional Details</label>
+
+<textarea
+id="message"
+placeholder="Tell us about your business or promotion requirements..."
+></textarea>
+
+<button type="submit" class="btn">
+SUBMIT BOOKING VIA WHATSAPP
+</button>
+
+<p class="required-note">* Required fields</p>
+
+<p class="booking-note">
+Your booking details will open in WhatsApp.
+Please review the message and press SEND to submit your booking.
+</p>
+
+</form>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<h2 class="section-title">ABOUT MAGULE PRODUCTION</h2>
+
+<p class="section-description">
+MAGULE PRODUCTION is an entertainment YouTube channel.
+<br>
+<strong>මගුල් අතරේ වෙනස්ම මගුලක්</strong>
+</p>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>14K+</h3>
+<p>Subscribers</p>
+</div>
+
+<div class="stat-box">
+<h3>50K–100K</h3>
+<p>Average Video Views</p>
+</div>
+
+</div>
+
+<a class="btn" href="https://youtube.com/@maguleproduction" target="_blank">
+VISIT OUR CHANNEL
+</a>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2 class="section-title">CONTACT / FOLLOW US</h2>
+
+<p class="section-description">
+Contact MAGULE PRODUCTION for business promotions, video production and other inquiries.
+</p>
+
+<a class="btn" href="https://wa.me/94770306985" target="_blank">
+WHATSAPP US
+</a>
+
+<a class="btn btn-outline" href="https://youtube.com/@maguleproduction" target="_blank">
+YOUTUBE CHANNEL ↗
+</a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 MAGULE PRODUCTION. All Rights Reserved.
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+
+<a class="whatsapp-float"
+href="https://wa.me/94770306985"
+target="_blank"
+aria-label="Contact us on WhatsApp">
+WhatsApp Us
+</a>
+
+<!-- BOOKING JAVASCRIPT -->
+
+<script>
+
+function sendBooking(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const business = document.getElementById("businessName").value.trim();
+    const phone = document.getElementById("phoneNumber").value.trim();
+    const selectedPackage = document.getElementById("package").value;
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !business || !phone || !selectedPackage) {
+        alert("Please fill in all required fields.");
+        return;
+    }
+
+    const whatsappMessage =
+`Hello MAGULE PRODUCTION!
+
+I would like to make a promotion booking.
+
+Customer Name: ${name}
+
+Business / Brand Name: ${business}
+
+Customer Phone Number: ${phone}
+
+Selected Package: ${selectedPackage}
+
+Additional Details:
+${message}
+
+Thank you!
+`;
+
+    const whatsappURL =
+        "https://wa.me/94770306985?text=" +
+        encodeURIComponent(whatsappMessage);
+
+    window.open(whatsappURL, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
