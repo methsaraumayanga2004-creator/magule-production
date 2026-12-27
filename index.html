@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="si">
 <head>
@@ -14,7 +13,8 @@ body{background:#090914;color:white;font-family:Arial,sans-serif;line-height:1.6
 
 header{
 position:sticky;top:0;z-index:1000;
-background:rgba(9,9,20,.97);
+background:rgba(7,7,18,.94);
+backdrop-filter:blur(14px);
 padding:12px 6%;
 display:flex;justify-content:space-between;
 align-items:center;gap:24px;
@@ -27,53 +27,116 @@ nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold;transitio
 nav a:hover{color:#ec4899}
 
 .hero{
-min-height:590px;padding:85px 20px;
-display:flex;flex-direction:column;
-justify-content:center;align-items:center;
-text-align:center;
-background:radial-gradient(circle at top,#30104e 0%,#090914 68%)
+position:relative;
+isolation:isolate;
+min-height:620px;
+padding:100px 8%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:flex-start;
+text-align:left;
+overflow:hidden;
+background:
+linear-gradient(90deg,rgba(5,5,18,.96) 0%,rgba(5,5,18,.82) 45%,rgba(5,5,18,.22) 100%),
+linear-gradient(0deg,rgba(5,5,18,.35),rgba(5,5,18,.1)),
+url('background.jpg') center/cover no-repeat;
 }
 
-.hero-logo{width:170px;height:170px;object-fit:contain;border-radius:18px;margin-bottom:24px;box-shadow:0 0 32px #ec489955}
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+z-index:-1;
+background:radial-gradient(circle at 78% 45%,rgba(168,85,247,.25),transparent 38%);
+}
+
+.hero-content{width:100%;max-width:760px}
+
+.hero-kicker{
+display:inline-block;
+color:#d8b4fe;
+font-size:13px;
+font-weight:800;
+letter-spacing:3px;
+margin-bottom:18px;
+text-transform:uppercase;
+}
+
+.hero-logo{display:none}
 
 .hero h1{
 font-size:clamp(36px,7vw,72px);
 font-weight:900;
 background:linear-gradient(90deg,#a855f7,#ec4899,#38bdf8);
-background-clip:text;-webkit-background-clip:text;color:transparent
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent
 }
 
-.tagline{font-size:25px;font-weight:bold;margin:22px 0 12px}
-.hero p,.section-description{color:#bbbbcc;line-height:1.9;max-width:720px}
+.tagline{
+font-size:clamp(21px,3vw,29px);
+font-weight:bold;
+margin:14px 0 12px;
+color:#f3e8ff
+}
+
+.hero p,.section-description{
+color:#d2d0df;
+line-height:1.9;
+max-width:720px
+}
+
+.hero .hero-description{font-size:17px;max-width:620px}
 
 .btn{
-display:inline-block;margin:24px 8px 0;padding:14px 27px;
+display:inline-block;
+margin:24px 8px 0;
+padding:14px 27px;
 border-radius:30px;
 background:linear-gradient(90deg,#a855f7,#ec4899);
-color:white;text-decoration:none;font-weight:bold;transition:.3s
+color:white;
+text-decoration:none;
+font-weight:bold;
+transition:.3s
 }
 
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #a855f755}
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 25px #a855f755
+}
+
 .btn-outline{background:transparent;border:1px solid #ec4899}
 
 section{padding:78px 7%;text-align:center}
 
 .section-title{
-font-size:clamp(28px,4vw,38px);margin-bottom:12px;
+font-size:clamp(28px,4vw,38px);
+margin-bottom:12px;
 background:linear-gradient(90deg,#a855f7,#ec4899,#38bdf8);
-background-clip:text;-webkit-background-clip:text;color:transparent
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent
 }
 
 /* VIDEOS */
 
 .video-grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:24px;max-width:1200px;margin:40px auto 0
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;
+max-width:1200px;
+margin:40px auto 0
 }
 
 .video-card{
-display:block;background:#151522;border:1px solid #29223b;
-border-radius:16px;overflow:hidden;text-decoration:none;transition:.3s
+display:block;
+background:#151522;
+border:1px solid #29223b;
+border-radius:16px;
+overflow:hidden;
+text-decoration:none;
+transition:.3s
 }
 
 .video-card:hover{transform:translateY(-6px);border-color:#a855f7}
@@ -85,11 +148,20 @@ border-radius:16px;overflow:hidden;text-decoration:none;transition:.3s
 .about{background:#10101e}
 
 .stats{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-gap:22px;max-width:780px;margin:38px auto 0
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:22px;
+max-width:780px;
+margin:38px auto 0
 }
 
-.stat-box{background:#191929;border:1px solid #35234b;padding:30px 18px;border-radius:16px}
+.stat-box{
+background:#191929;
+border:1px solid #35234b;
+padding:30px 18px;
+border-radius:16px
+}
+
 .stat-box h3{font-size:34px;color:#ec4899;margin-bottom:6px}
 .stat-box p{color:#bbbbcc}
 
@@ -100,23 +172,39 @@ gap:22px;max-width:780px;margin:38px auto 0
 .package-category{margin:55px auto 25px;font-size:24px;color:#fff}
 
 .package-grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:24px;max-width:1150px;margin:30px auto
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;
+max-width:1150px;
+margin:30px auto
 }
 
 .package-card{
 background:linear-gradient(145deg,#191929,#10101c);
-border:1px solid #49305f;border-radius:18px;
-padding:30px 24px;text-align:left;transition:.3s
+border:1px solid #49305f;
+border-radius:18px;
+padding:30px 24px;
+text-align:left;
+transition:.3s
 }
 
 .package-card:hover{
-transform:translateY(-7px);border-color:#ec4899;
+transform:translateY(-7px);
+border-color:#ec4899;
 box-shadow:0 12px 35px #a855f722
 }
 
-.package-card.featured{border:1px solid #ec4899;box-shadow:0 0 25px #ec489922}
-.package-card h3{font-size:22px;color:#e879f9;text-align:center}
+.package-card.featured{
+border:1px solid #ec4899;
+box-shadow:0 0 25px #ec489922
+}
+
+.package-card h3{
+font-size:22px;
+color:#e879f9;
+text-align:center
+}
+
 .package-subtitle{text-align:center;color:#aaa;font-size:13px;margin:8px 0 18px}
 .package-price{text-align:center;font-size:32px;font-weight:900;color:#fff;margin:12px 0 20px}
 .package-price span{display:block;font-size:12px;color:#aaa;font-weight:normal}
@@ -127,11 +215,20 @@ box-shadow:0 12px 35px #a855f722
 .package-note{color:#aaa;font-size:13px;text-align:center;max-width:800px;margin:10px auto}
 
 .promo-stats{
-display:flex;justify-content:center;gap:20px;
-flex-wrap:wrap;margin:30px auto
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin:30px auto
 }
 
-.promo-stat{background:#191929;border:1px solid #49305f;padding:18px 28px;border-radius:14px}
+.promo-stat{
+background:#191929;
+border:1px solid #49305f;
+padding:18px 28px;
+border-radius:14px
+}
+
 .promo-stat strong{display:block;color:#ec4899;font-size:25px}
 .promo-stat span{font-size:13px;color:#bbb}
 
@@ -142,43 +239,61 @@ background:radial-gradient(circle at top,#30104e,#090914 70%)
 }
 
 .booking-form{
-max-width:650px;margin:35px auto 0;
-padding:30px;background:#151522;
-border:1px solid #49305f;border-radius:20px;
-text-align:left;box-shadow:0 10px 35px #0005
+max-width:650px;
+margin:35px auto 0;
+padding:30px;
+background:#151522;
+border:1px solid #49305f;
+border-radius:20px;
+text-align:left;
+box-shadow:0 10px 35px #0005
 }
 
 .booking-form label{
-display:block;margin:16px 0 7px;
-color:#eee;font-weight:bold;font-size:14px
+display:block;
+margin:16px 0 7px;
+color:#eee;
+font-weight:bold;
+font-size:14px
 }
 
 .booking-form input,
 .booking-form select,
 .booking-form textarea{
-width:100%;padding:14px;
-border:1px solid #49305f;border-radius:10px;
-background:#090914;color:white;
-font-size:15px;outline:none;font-family:Arial,sans-serif
+width:100%;
+padding:14px;
+border:1px solid #49305f;
+border-radius:10px;
+background:#090914;
+color:white;
+font-size:15px;
+outline:none;
+font-family:Arial,sans-serif
 }
 
 .booking-form input:focus,
 .booking-form select:focus,
 .booking-form textarea:focus{
-border-color:#ec4899;box-shadow:0 0 10px #ec489933
+border-color:#ec4899;
+box-shadow:0 0 10px #ec489933
 }
 
 .booking-form select option{background:#151522;color:white}
 .booking-form textarea{min-height:110px;resize:vertical}
 
 .booking-form button{
-width:100%;border:none;cursor:pointer;
-font-size:15px;font-family:Arial,sans-serif
+width:100%;
+border:none;
+cursor:pointer;
+font-size:15px;
+font-family:Arial,sans-serif
 }
 
 .booking-note{
-text-align:center;color:#aaa;
-font-size:13px;margin-top:15px
+text-align:center;
+color:#aaa;
+font-size:13px;
+margin-top:15px
 }
 
 .required-note{color:#ec4899;font-size:12px;margin-top:12px}
@@ -186,94 +301,102 @@ font-size:13px;margin-top:15px
 /* CONTACT */
 
 .contact{
-    background:radial-gradient(circle at bottom,#29103d,#090914 68%);
-    text-align:center;
+background:radial-gradient(circle at bottom,#29103d,#090914 68%);
+text-align:center;
 }
 
-.contact .section-title{
-    text-align:center;
-}
+.contact .section-title{text-align:center}
 
 .contact .section-description{
-    max-width:720px;
-    margin:0 auto;
-    text-align:center;
+max-width:720px;
+margin:0 auto;
+text-align:center;
 }
 
-.contact .btn{
-    margin:24px 8px 0;
-}
+.contact .btn{margin:24px 8px 0}
 
 footer{
-padding:24px;text-align:center;background:#06060d;
-color:#999;border-top:1px solid #29223b;font-size:14px
+padding:24px;
+text-align:center;
+background:#06060d;
+color:#999;
+border-top:1px solid #29223b;
+font-size:14px
 }
 
 /* WHATSAPP FLOATING BUTTON */
 
 .whatsapp-float{
-position:fixed;bottom:22px;right:22px;z-index:999;
-background:#25D366;color:white;text-decoration:none;
-padding:13px 19px;border-radius:35px;
-font-weight:bold;box-shadow:0 5px 20px #0007;
+position:fixed;
+bottom:22px;
+right:22px;
+z-index:999;
+background:#25D366;
+color:white;
+text-decoration:none;
+padding:13px 19px;
+border-radius:35px;
+font-weight:bold;
+box-shadow:0 5px 20px #0007;
 transition:.3s
 }
 
 .whatsapp-float:hover{transform:scale(1.06)}
 
+/* MOBILE RESPONSIVE */
+
 @media(max-width:700px){
-header{flex-direction:column;gap:12px;padding:12px 10px}
+
+header{
+flex-direction:column;
+gap:12px;
+padding:12px 10px
+}
+
 .brand img{height:52px}
 nav{gap:10px}
 nav a{font-size:11px}
-.hero{min-height:510px;padding:65px 18px}
+
+.hero{
+min-height:560px;
+padding:75px 22px;
+background-position:center;
+background-image:
+linear-gradient(90deg,rgba(5,5,18,.91),rgba(5,5,18,.58)),
+linear-gradient(0deg,rgba(5,5,18,.35),rgba(5,5,18,.12)),
+url('background.jpg')
+}
+
+.hero .btn{margin-left:0;margin-right:10px}
 .hero-logo{width:140px;height:140px}
 section{padding:62px 18px}
 .video-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .package-card{padding:25px 18px}
 .booking-form{padding:22px 17px}
 .whatsapp-float{bottom:15px;right:12px;font-size:13px;padding:11px 15px}
+
 }
+
 /* CENTER ALL SECTION DESCRIPTIONS */
 
 section .section-description,
-section .service-intro {
-    display: block;
-    width: 100%;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
+section .service-intro{
+display:block;
+width:100%;
+max-width:800px;
+margin-left:auto;
+margin-right:auto;
+text-align:center;
 }
 
-/* CENTER ABOUT DESCRIPTION */
-
-.about .section-description {
-    text-align: center;
-    margin: 0 auto;
+.about .section-description,
+.contact .section-description,
+.booking-section .section-description,
+#videos .section-description{
+text-align:center;
+margin:0 auto;
 }
 
-/* CENTER MAGULE PRODUCTION is an entertainment YouTube channel.
-මගුල් අතරේ වෙනස්ම මගුලක් */
-
-.contact .section-description {
-    text-align: center;
-    margin: 0 auto;
-}
-
-/* CENTER Ready to promote your business? Fill out the form below and contact MAGULE PRODUCTION directly through WhatsApp. */
-
-.booking-section .section-description {
-    text-align: center;
-    margin: 0 auto;
-}
-
-/* CENTER මගුල් අතරේ වෙනස්ම මගුලක් — Watch all videos from MAGULE PRODUCTION.*/
-
-#videos .section-description {
-    text-align: center;
-    margin: 0 auto;
-}
 </style>
 </head>
 
@@ -282,6 +405,7 @@ section .service-intro {
 <!-- NAVIGATION -->
 
 <header>
+
 <a class="brand" href="#home">
 <img src="logo.webp.jpg" alt="MAGULE PRODUCTION Logo">
 </a>
@@ -294,6 +418,7 @@ section .service-intro {
 <a href="#about">ABOUT</a>
 <a href="#contact">CONTACT</a>
 </nav>
+
 </header>
 
 <main>
@@ -302,22 +427,24 @@ section .service-intro {
 
 <section class="hero" id="home">
 
-<img class="hero-logo" src="logo.webp.jpg" alt="MAGULE PRODUCTION Logo">
+<div class="hero-content">
 
-<h1>MAGULE PRODUCTION</h1>
+<span class="hero-kicker">OFFICIAL ENTERTAINMENT & CREATIVE PRODUCTION</span>
+
+<h1>MAGULE<br>PRODUCTION</h1>
 
 <div class="tagline">මගුල් අතරේ වෙනස්ම මගුලක්</div>
 
-<p>
+<p class="hero-description">
 Welcome to the official MAGULE PRODUCTION website.
-Watch our videos and discover our professional business promotion services.
+Watch our latest Sinhala entertainment videos and discover professional business promotion services.
 </p>
 
-<a class="btn" href="https://youtube.com/@maguleproduction" target="_blank">▶ SUBSCRIBE NOW</a>
+<a class="btn" href="https://youtube.com/@maguleproduction" target="_blank" rel="noopener">▶ SUBSCRIBE NOW</a>
 
-<a class="btn btn-outline" href="#services">OUR PROMOTION SERVICES</a>
+<a class="btn btn-outline" href="#services">EXPLORE OUR SERVICES ↗</a>
 
-<a class="btn" href="#booking">ONLINE BOOKING</a>
+</div>
 
 </section>
 
@@ -557,30 +684,13 @@ Fill out the form below and contact MAGULE PRODUCTION directly through WhatsApp.
 <form class="booking-form" onsubmit="sendBooking(event)">
 
 <label for="customerName">Your Name *</label>
-<input
-type="text"
-id="customerName"
-placeholder="Enter your name"
-autocomplete="name"
-required
->
+<input type="text" id="customerName" placeholder="Enter your name" autocomplete="name" required>
 
 <label for="businessName">Business / Brand Name *</label>
-<input
-type="text"
-id="businessName"
-placeholder="Enter your business name"
-required
->
+<input type="text" id="businessName" placeholder="Enter your business name" required>
 
 <label for="phoneNumber">Phone Number *</label>
-<input
-type="tel"
-id="phoneNumber"
-placeholder="Enter your phone number"
-autocomplete="tel"
-required
->
+<input type="tel" id="phoneNumber" placeholder="Enter your phone number" autocomplete="tel" required>
 
 <label for="package">Select Promotion Package *</label>
 
@@ -594,10 +704,7 @@ required
 
 <label for="message">Additional Details</label>
 
-<textarea
-id="message"
-placeholder="Tell us about your business or promotion requirements..."
-></textarea>
+<textarea id="message" placeholder="Tell us about your business or promotion requirements..."></textarea>
 
 <button type="submit" class="btn">
 SUBMIT BOOKING VIA WHATSAPP
@@ -689,20 +796,20 @@ WhatsApp Us
 
 function sendBooking(event) {
 
-    event.preventDefault();
+event.preventDefault();
 
-    const name = document.getElementById("customerName").value.trim();
-    const business = document.getElementById("businessName").value.trim();
-    const phone = document.getElementById("phoneNumber").value.trim();
-    const selectedPackage = document.getElementById("package").value;
-    const message = document.getElementById("message").value.trim();
+const name = document.getElementById("customerName").value.trim();
+const business = document.getElementById("businessName").value.trim();
+const phone = document.getElementById("phoneNumber").value.trim();
+const selectedPackage = document.getElementById("package").value;
+const message = document.getElementById("message").value.trim();
 
-    if (!name || !business || !phone || !selectedPackage) {
-        alert("Please fill in all required fields.");
-        return;
-    }
+if (!name || !business || !phone || !selectedPackage) {
+alert("Please fill in all required fields.");
+return;
+}
 
-    const whatsappMessage =
+const whatsappMessage =
 `Hello MAGULE PRODUCTION!
 
 I would like to make a promotion booking.
@@ -721,11 +828,11 @@ ${message}
 Thank you!
 `;
 
-    const whatsappURL =
-        "https://wa.me/94770306985?text=" +
-        encodeURIComponent(whatsappMessage);
+const whatsappURL =
+"https://wa.me/94770306985?text=" +
+encodeURIComponent(whatsappMessage);
 
-    window.open(whatsappURL, "_blank");
+window.open(whatsappURL, "_blank");
 
 }
 
